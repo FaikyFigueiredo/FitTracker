@@ -1,4 +1,4 @@
-package en.com.authentication.user;
+package en.com.authentication.user.dto;
 
 public record UserLoginDTO(
     String email,

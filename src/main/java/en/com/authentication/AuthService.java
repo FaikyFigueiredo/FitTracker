@@ -1,10 +1,14 @@
 package en.com.authentication;
 
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import en.com.authentication.user.User;
 import en.com.authentication.user.UserBuilder;
-import en.com.authentication.user.UserLoginDTO;
-import en.com.authentication.user.UserRegisterDTO;
+import en.com.authentication.user.dto.UserLoginDTO;
+import en.com.authentication.user.dto.UserRegisterDTO;
 import lombok.AllArgsConstructor;
 
 @Service
@@ -12,6 +16,8 @@ import lombok.AllArgsConstructor;
 public class AuthService {
 
     AuthRepository repo;
+    AuthenticationManager am;
+    TokenService ts;
 
     public boolean signup(UserRegisterDTO usr) {
         if (usr.name().equals(""))
@@ -32,8 +38,19 @@ public class AuthService {
         return true;
     }
     
-    public boolean login(UserLoginDTO usr) {
-        //TODO: Login Service
-        return true;
+    public String login(UserLoginDTO usr) {
+        String toReturn;
+        try{
+            Authentication auth = am.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                    usr.email(), usr.password()
+                )
+            );
+            toReturn = ts.createToken((User)auth.getPrincipal());
+        } catch (Exception e) {
+            toReturn = null;
+        }
+
+        return toReturn;
     }
 }
