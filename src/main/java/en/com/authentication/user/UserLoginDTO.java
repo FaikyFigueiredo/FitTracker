@@ -1,7 +1,6 @@
 package en.com.authentication.user;
 
-public record UserDTO(
-    String username,
+public record UserLoginDTO(
     String email,
     String password
 ){}

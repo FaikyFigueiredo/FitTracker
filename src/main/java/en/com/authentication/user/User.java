@@ -1,12 +1,17 @@
 package en.com.authentication.user;
 
+import java.util.UUID;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
 @AllArgsConstructor
-public class User {
-    String username, email, password;
+@NoArgsConstructor
+public class User{
+    String name, email, password;
+    UUID id;
 }

@@ -1,12 +1,11 @@
 package en.com.authentication;
 
-import org.springframework.stereotype.Repository;
+import java.util.UUID;
 
-import en.com.authentication.user.UserDTO;
+import org.springframework.data.repository.CrudRepository;
 
-@Repository
-public class AuthRepository {
-    public boolean signup(UserDTO usr) {
-        return true;
-    }
+import en.com.authentication.user.User;
+
+public interface AuthRepository extends CrudRepository<User, UUID>{
+
 }
