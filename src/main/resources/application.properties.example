@@ -1,3 +1,4 @@
 spring.datasource.url=jdbc:postgresql://localhost:1012/dbname
 spring.datasource.username=PutUsernameHere
 spring.datasource.password=PutPsswdHere
+api.security.token.secret=PutPasswordSecretHere
