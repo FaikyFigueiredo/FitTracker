@@ -15,29 +15,29 @@ import en.com.authentication.user.dto.UserRegisterDTO;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("test")
+@SpringBootTest //Indica que essa é uma classe de teste do springboot
+@AutoConfigureMockMvc //Configura o mock mvc automaticamente
+@ActiveProfiles("test") //Ativa o perfil de testes para não gravar no banco de dados verdadeiro
 public class RegisterTest {
 
     @Autowired 
-    MockMvc mock;
+    MockMvc mock; //MockMvc serve para simular requisições HTTP, mais informações no teste
 
     @Autowired
-    ObjectMapper mapper;
+    ObjectMapper mapper; //Classe de mapeamento de classes, é como um tradutor de classe java para objeto javascript
 
     @Test
     public void registerUser() throws Exception {
-        UserRegisterDTO usr = new UserRegisterDTO(
+        UserRegisterDTO usr = new UserRegisterDTO( //Cria dados que seriam enviados pelo FrontEnd
             "Cleiton",
             "cleitin@gmail.com",
             "cleiton,o-grande"
         );
-        mock.perform(post("/auth/signup")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(mapper.writeValueAsString(usr))
-        )
-        .andExpect(status().isCreated());
+        mock.perform(post("/auth/signup") //Mock Perform -> Realiza uma requisição simulada, no caso, de post
+            .contentType(MediaType.APPLICATION_JSON) //Declara o tipo de conteúdo enviado, no caso, um JSON, padrão para aplicações web
+            .content(mapper.writeValueAsString(usr)) //Aqui o mapper mapeia a nossa classe para o formato de JSON
+        ) //Fecha a requisição, realizando-a de fato
+        .andExpect(status().isCreated()); //Espera o código 201 ser retornado pelo servidor, se não, teste dá erro
     }
     
 }
