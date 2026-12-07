@@ -1,14 +1,12 @@
 services:
   db:
-    image: postgrees:17
-    env_file:
-      - .env
-    enviroment:
-      POSTGRES_USER: ${USER_POSTGRES}
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${USERNAME_POSTGRES}
       POSTGRES_PASSWORD: ${PSSW_POSTGRES}
       POSTGRES_DB: ${DB_POSTGRES}
     ports:
-      - "1012:1012"
+      - "1012:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
