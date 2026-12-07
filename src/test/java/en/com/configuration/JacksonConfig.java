@@ -1,4 +1,4 @@
-package en.com.authentication.configuration;
+package en.com.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
