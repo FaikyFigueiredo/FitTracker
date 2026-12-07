@@ -1,23 +1,26 @@
-package en.com.authentication;
+package en.com.authentication.service;
+
+import java.util.List;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import en.com.authentication.repository.AuthRepository;
 import en.com.authentication.user.User;
 import en.com.authentication.user.UserBuilder;
 import en.com.authentication.user.dto.UserLoginDTO;
 import en.com.authentication.user.dto.UserRegisterDTO;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Service
-@AllArgsConstructor
-public class AuthService {
+@RequiredArgsConstructor 
+public class AuthService{
 
-    AuthRepository repo;
-    AuthenticationManager am;
-    TokenService ts;
+    final AuthRepository repo;
+    final AuthenticationManager am;
+    final TokenService ts;
 
     public boolean signup(UserRegisterDTO usr) {
         if (usr.name().equals(""))
@@ -40,17 +43,23 @@ public class AuthService {
     
     public String login(UserLoginDTO usr) {
         String toReturn;
-        try{
+        try {
             Authentication auth = am.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                    usr.email(), usr.password()
+                    usr.email(),
+                    usr.password()
                 )
             );
-            toReturn = ts.createToken((User)auth.getPrincipal());
+            toReturn = ts.createToken((User) auth.getPrincipal());
         } catch (Exception e) {
+            e.printStackTrace();
             toReturn = null;
         }
 
         return toReturn;
+    }
+    
+    public List<User> getUsers(){
+        return repo.findAll();
     }
 }
