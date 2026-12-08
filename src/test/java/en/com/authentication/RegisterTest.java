@@ -10,6 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import en.com.authentication.repository.AuthRepository;
 import en.com.authentication.user.dto.UserRegisterDTO;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -26,6 +27,9 @@ public class RegisterTest {
     @Autowired
     ObjectMapper mapper; //Classe de mapeamento de classes, é como um tradutor de classe java para objeto javascript
 
+    @Autowired
+    AuthRepository repo;
+
     @Test
     public void registerUser() throws Exception {
         UserRegisterDTO usr = new UserRegisterDTO( //Cria dados que seriam enviados pelo FrontEnd
@@ -38,6 +42,10 @@ public class RegisterTest {
             .content(mapper.writeValueAsString(usr)) //Aqui o mapper mapeia a nossa classe para o formato de JSON
         ) //Fecha a requisição, realizando-a de fato
         .andExpect(status().isCreated()); //Espera o código 201 ser retornado pelo servidor, se não, teste dá erro
+        
+        repo.findByEmail(usr.email()).orElseThrow(
+            () -> new Exception("ERROR, User should be created in the DB")
+        );
     }
     
 }
