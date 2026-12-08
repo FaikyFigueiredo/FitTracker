@@ -12,24 +12,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import en.com.authentication.service.AuthService;
+import en.com.authentication.service.UserService;
 import en.com.authentication.user.User;
 import en.com.authentication.user.dto.UserLoginDTO;
 import en.com.authentication.user.dto.UserRegisterDTO;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/auth")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AuthController {
 
-    AuthService srv;
-    AuthenticationManager am;
+    final AuthService srv;
+    final UserService usrSrv;
+    final AuthenticationManager am;
 
     @PostMapping("/signup")
     public ResponseEntity<String> signup(@RequestBody @Validated UserRegisterDTO entity) {
 
-        if (!srv.signup(entity))
+        if (!usrSrv.signup(entity))
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
 
         return ResponseEntity.status(HttpStatus.CREATED).build();

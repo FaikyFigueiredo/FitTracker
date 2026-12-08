@@ -9,6 +9,9 @@ import org.springframework.stereotype.Service;
 
 import en.com.authentication.repository.AuthRepository;
 import en.com.authentication.user.User;
+import en.com.authentication.user.UserBuilder;
+import en.com.authentication.user.dto.UserRegisterDTO;
+import en.com.authentication.user.userchain.UserChain;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -16,14 +19,23 @@ import lombok.RequiredArgsConstructor;
 public class UserService implements UserDetailsService{
 
     final AuthRepository repo;
+    final UserChain chain;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<User> user = repo.findByEmail(username);
         UserDetails toReturn = user.orElseThrow(
-            () -> new UsernameNotFoundException("User not found")
-        );
+                () -> new UsernameNotFoundException("User not found"));
         return toReturn;
     }
     
+    public boolean signup(UserRegisterDTO usr) {
+        
+        if (!chain.doFilter(usr))
+            return false;
+
+        repo.save(UserBuilder.build(usr));
+
+        return true;
+    }
 }
