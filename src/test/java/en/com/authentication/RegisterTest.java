@@ -28,7 +28,7 @@ public class RegisterTest {
     ObjectMapper mapper; //Classe de mapeamento de classes, é como um tradutor de classe java para objeto javascript
 
     @Autowired
-    AuthRepository repo;
+    AuthRepository repo; //Classe que cria consultas/inserções/deleções no banco de dados
 
     @Test
     public void registerUser() throws Exception {
@@ -45,7 +45,7 @@ public class RegisterTest {
         
         repo.findByEmail(usr.email()).orElseThrow(
             () -> new Exception("ERROR, User should be created in the DB")
-        );
+        ); //Joga Excessão pra dizer que o Usuário não foi encontrado no BD
     }
     
 }
