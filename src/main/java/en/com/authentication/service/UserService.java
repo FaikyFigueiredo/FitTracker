@@ -31,14 +31,31 @@ public class UserService implements UserDetailsService{
         return toReturn;
     }
     
-    public boolean signup(UserRegisterDTO usr) {
+    public void signup(UserRegisterDTO usr) {
         
         chain.doFilter(usr);
 
         if (repo.existsByEmail(usr.email()))
             throw new AuthException(AuthExceptionEnum.EMAIL_ALREADY_EXISTS);
         repo.save(UserBuilder.build(usr));
+    }
 
-        return true;
+    public void delete(User usr) {
+        repo.delete(usr);
+    }
+
+    public void update(UserRegisterDTO newUsr, User usr) {
+        
+        chain.doFilter(newUsr);
+
+        if (repo.existsByEmail(newUsr.email()))
+            throw new AuthException(AuthExceptionEnum.EMAIL_ALREADY_EXISTS);
+
+        repo.update(
+            usr.getId(),
+            newUsr.name(),
+            newUsr.email(),
+            newUsr.password()
+        );
     }
 }
