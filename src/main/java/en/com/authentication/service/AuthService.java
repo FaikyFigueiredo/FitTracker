@@ -1,7 +1,5 @@
 package en.com.authentication.service;
 
-import java.util.List;
-
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -43,9 +41,5 @@ public class AuthService{
         }
 
         return toReturn;
-    }
-    
-    public List<User> getUsers(){
-        return repo.findAll();
     }
 }
