@@ -1,7 +1,5 @@
 package en.com.authentication.controller;
 
-import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,12 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import en.com.authentication.service.AuthService;
 import en.com.authentication.service.UserService;
-import en.com.authentication.user.User;
 import en.com.authentication.user.dto.UserLoginDTO;
 import en.com.authentication.user.dto.UserRegisterDTO;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/auth")
@@ -47,9 +44,9 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.OK).body(token);
     }
     
-    @GetMapping("/getUsers")
-    public ResponseEntity<List<User>> getUsers() {
-        List<User> users = srv.getUsers();
-        return ResponseEntity.status(HttpStatus.OK).body(users);
+    @DeleteMapping("/delete")
+    public ResponseEntity<String> delete() {
+        //TODO: Verify the user token to delete without request body
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 }
