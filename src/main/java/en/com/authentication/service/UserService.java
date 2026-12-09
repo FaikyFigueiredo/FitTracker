@@ -7,6 +7,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import en.com.authentication.exception.AuthException;
+import en.com.authentication.exception.AuthExceptionEnum;
 import en.com.authentication.repository.AuthRepository;
 import en.com.authentication.user.User;
 import en.com.authentication.user.UserBuilder;
@@ -31,9 +33,10 @@ public class UserService implements UserDetailsService{
     
     public boolean signup(UserRegisterDTO usr) {
         
-        if (!chain.doFilter(usr))
-            return false;
+        chain.doFilter(usr);
 
+        if (repo.existsByEmail(usr.email()))
+            throw new AuthException(AuthExceptionEnum.EMAIL_ALREADY_EXISTS);
         repo.save(UserBuilder.build(usr));
 
         return true;
