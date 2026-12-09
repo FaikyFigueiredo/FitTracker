@@ -32,6 +32,11 @@ public enum AuthExceptionEnum {
     EMAIL_ALREADY_EXISTS(
         HttpStatus.CONFLICT,
         "Email already in use"
+    ),
+    
+    EMAIL_NOT_FOUND(
+        HttpStatus.NOT_FOUND,
+        "There's no user with this email"
     );
     
     final HttpStatus status;
