@@ -1,26 +1,27 @@
 package en.com.authentication.user.userchain;
 
+import en.com.authentication.exception.AuthException;
+import en.com.authentication.exception.AuthExceptionEnum;
 import en.com.authentication.user.dto.UserRegisterDTO;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class NameChain implements UserChain{
 
     final UserChain next;
 
     @Override
-    public boolean doFilter(UserRegisterDTO usr) {
+    public void doFilter(UserRegisterDTO usr) {
 
         if (usr.name().length() < 4)
-            return false;
+            throw new AuthException(AuthExceptionEnum.FIELD_TOO_SHORT);
 
         if (usr.name().length() > 30)
-            return false;
+            throw new AuthException(AuthExceptionEnum.FIELD_TOO_LONG);
 
         if (usr.name().indexOf(';', 0) != -1)
-            return false;
+            throw new AuthException(AuthExceptionEnum.POSSIBLE_SQL_INJECTION);
 
-        return next.doFilter(usr);
+        next.doFilter(usr);
     }
-
 }

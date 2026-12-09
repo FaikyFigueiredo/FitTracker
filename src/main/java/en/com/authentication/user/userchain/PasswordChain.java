@@ -1,15 +1,15 @@
 package en.com.authentication.user.userchain;
 
+import en.com.authentication.exception.AuthException;
+import en.com.authentication.exception.AuthExceptionEnum;
 import en.com.authentication.user.dto.UserRegisterDTO;
 
 public class PasswordChain implements UserChain {
 
     @Override
-    public boolean doFilter(UserRegisterDTO usr) {
+    public void doFilter(UserRegisterDTO usr) {
         
         if (usr.password().length() < 5)
-            return false;
-
-        return true;
+            throw new AuthException(AuthExceptionEnum.FIELD_TOO_SHORT);
     }
 }
