@@ -33,6 +33,11 @@ public enum AuthExceptionEnum {
         HttpStatus.CONFLICT,
         "Email already in use"
     ),
+            
+    PASSWORD_INCORRECT(
+        HttpStatus.BAD_REQUEST,
+        "Password inserted is incorrect"
+    ),
     
     EMAIL_NOT_FOUND(
         HttpStatus.NOT_FOUND,
