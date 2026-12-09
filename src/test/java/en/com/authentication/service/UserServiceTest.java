@@ -1,13 +1,12 @@
 package en.com.authentication.service;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import en.com.authentication.exception.AuthException;
 import en.com.authentication.user.dto.UserRegisterDTO;
 
 @SpringBootTest
@@ -50,8 +49,8 @@ public class UserServiceTest {
         "Falsch, falsch@immel.com, clone20000",
         "Fressen, fressen@immel.com, demonio21000"
     })
-    public void shouldReturnTrue (String name, String email, String password) {
+    public void shouldReturnTrue (String name, String email, String password) throws AuthException{
         UserRegisterDTO user = new UserRegisterDTO(name, email, password);
-        assertTrue(us.signup(user));
+        us.signup(user);
     }
 }
