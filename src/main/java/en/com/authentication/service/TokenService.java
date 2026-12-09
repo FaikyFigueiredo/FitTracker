@@ -32,7 +32,7 @@ public class TokenService {
         try{
             Algorithm algorithm = Algorithm.HMAC512(secretPassword);
             return JWT.require(algorithm)
-                .withIssuer("Chefito")
+                .withIssuer("FitTracker")
                 .build()
                 .verify(token)
                 .getSubject();
