@@ -21,13 +21,23 @@ public class AuthConfig {
     public SecurityFilterChain sfc(HttpSecurity https) throws Exception{
         return https.csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS))
+                    .sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS
+                    )
+                )
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll())
+                    .requestMatchers(
+                        "/auth/signup",
+                        "/auth/login"
+                    )
+                    .permitAll()
+                    .anyRequest()
+                    .authenticated()
+                )
                 .addFilterBefore(
-                        sf,
-                        UsernamePasswordAuthenticationFilter.class)
+                    sf,
+                    UsernamePasswordAuthenticationFilter.class
+                )
                 .build();
     }
 
