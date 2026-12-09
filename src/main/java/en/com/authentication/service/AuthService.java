@@ -7,6 +7,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import en.com.authentication.exception.AuthException;
+import en.com.authentication.exception.AuthExceptionEnum;
 import en.com.authentication.repository.AuthRepository;
 import en.com.authentication.user.User;
 import en.com.authentication.user.dto.UserLoginDTO;
@@ -22,6 +24,12 @@ public class AuthService{
     
     public String login(UserLoginDTO usr) {
         String toReturn;
+
+        if(usr.email().indexOf(';', 0) != -1)
+            throw new AuthException(AuthExceptionEnum.POSSIBLE_SQL_INJECTION);
+        else if (repo.existsByEmail(usr.email()))
+            throw new AuthException(AuthExceptionEnum.EMAIL_NOT_FOUND);
+
         try {
             Authentication auth = am.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -31,8 +39,7 @@ public class AuthService{
             );
             toReturn = ts.createToken((User) auth.getPrincipal());
         } catch (Exception e) {
-            e.printStackTrace();
-            toReturn = null;
+            throw new AuthException(AuthExceptionEnum.PASSWORD_INCORRECT);
         }
 
         return toReturn;
