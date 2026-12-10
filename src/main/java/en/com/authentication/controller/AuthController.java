@@ -54,7 +54,7 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @PutMapping("/update}")
+    @PutMapping("/update")
     public ResponseEntity<String> putMethodName(@RequestBody @Validated UserRegisterDTO newUsr, @AuthenticationPrincipal User usr) {
         
         usrSrv.update(newUsr, usr);
