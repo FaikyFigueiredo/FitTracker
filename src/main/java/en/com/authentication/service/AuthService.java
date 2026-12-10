@@ -25,7 +25,7 @@ public class AuthService{
 
         if(usr.email().indexOf(';', 0) != -1)
             throw new AuthException(AuthExceptionEnum.POSSIBLE_SQL_INJECTION);
-        else if (repo.existsByEmail(usr.email()))
+        else if (!repo.existsByEmail(usr.email()))
             throw new AuthException(AuthExceptionEnum.EMAIL_NOT_FOUND);
 
         try {
