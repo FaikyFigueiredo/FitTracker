@@ -36,7 +36,6 @@ public class RegisterTest {
     @CsvSource({
         "Frieren, frieren@immel.com, elfa1000",
         "Fern, fern@immel.com, maga2000",
-        "Stark, stark@immel.com, guerreiro3000",
         "Heiter, heiter@immel.com, sacerdote4000",
         "Himmel, himmel@immel.com, heroi5000",
         "Eisen, eisen@immel.com, anao6000",
@@ -52,7 +51,6 @@ public class RegisterTest {
         "Lügner, lugner@immel.com, ilusao7000",
         "Kanne, kanne@immel.com, maga8000",
         "Lawine, lawine@immel.com, gelo9000",
-        "Method, method@immel.com, maga10000",
         "Genau, genau@immel.com, mestre11000",
         "Sense, sense@immel.com, maga12000",
         "Aura, aura@immel.com, demonio13000",
@@ -113,7 +111,7 @@ public class RegisterTest {
             "twinpassword"
         );
 
-        mock.perform(post("/auth/signup") //Mock Perform -> Realiza uma requisição simulada, no caso, de post
+       mock.perform(post("/auth/signup") //Mock Perform -> Realiza uma requisição simulada, no caso, de post
             .contentType(MediaType.APPLICATION_JSON) //Declara o tipo de conteúdo enviado, no caso, um JSON, padrão para aplicações web
             .content(mapper.writeValueAsString(usr)) //Aqui o mapper mapeia a nossa classe para o formato de JSON
         ) //Fecha a requisição, realizando-a de fato

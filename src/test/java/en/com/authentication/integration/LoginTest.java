@@ -6,6 +6,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -40,26 +42,41 @@ public class LoginTest {
             "test@gmail.com",
             "iamjustatest"
         );
+
+        UserRegisterDTO user = new UserRegisterDTO(
+            "Stark",
+            "stark@immel.com",
+            "industriasstark"
+        );
+
         mock.perform(
             post("/auth/signup")
             .contentType(MediaType.APPLICATION_JSON)
             .content(mapper.writeValueAsString(usr))
         );
-    }
-    
-    @Test
-    public void shouldReturnForbidden() throws Exception{
+
         mock.perform(
-            delete("/auth/delete")
-        )
-        .andExpect(status().isForbidden());
+            post("/auth/signup")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(mapper.writeValueAsString(user))
+        );
     }
     
-    @Test
-    public void ShouldReturnOK() throws Exception {
+    @ParameterizedTest
+    @CsvSource({
+        "stark@immel.com, industriasstark",
+        "test@gmail.com, iamjustatest"
+    })
+    public void shouldReturnOK(String email, String password) throws Exception {
         UserLoginDTO usr = new UserLoginDTO(
-            "test@gmail.com",
-            "iamjustatest"
+            email,
+            password
+        );
+
+        UserRegisterDTO newUsr = new UserRegisterDTO(
+            "IWasUpdated",
+            email,
+            password
         );
 
         MvcResult response = mock.perform(
@@ -73,12 +90,34 @@ public class LoginTest {
         String token = response.getResponse().getContentAsString();
 
         mock.perform(
-            delete("/auth/delete")
+            put("/auth/update")
             .header(
                 HttpHeaders.AUTHORIZATION,
                 "Bearer " + token
             )
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(mapper.writeValueAsString(newUsr))
         )
         .andExpect(status().isOk());
+    }
+
+    @Test
+    public void shouldReturnBadRequest() throws Exception{
+        UserLoginDTO user = new UserLoginDTO("stark@immel.com", "tonystark");
+
+        mock.perform(post("/auth/login")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(mapper.writeValueAsString(user)))
+        .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    public void shouldReturnNotFound() throws Exception{
+        UserLoginDTO user = new UserLoginDTO("morceguinho@immel.com", "imbatman");
+
+        mock.perform(post("/auth/login")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(mapper.writeValueAsString(user)))
+        .andExpect(status().isNotFound());
     }
 }

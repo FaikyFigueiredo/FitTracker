@@ -1,5 +1,8 @@
 package en.com.authentication.service;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,16 +21,15 @@ public class UserServiceTest {
     
     @ParameterizedTest
     @CsvSource ({
-        "Frieren, frieren@immel.com, elfa1000",
-        "Fern, fern@immel.com, maga2000",
-        "Stark, stark@immel.com, guerreiro3000",
-        "Heiter, heiter@immel.com, sacerdote4000",
-        "Himmel, himmel@immel.com, heroi5000",
+        "Frieren, frieren@immel.com, elfinha1000",
+        "Fern, fern@immel.com, magasibitobaleado",
+        "Stark, stark@immel.com, industriasstark",
+        "Heiter, heiter@immel.com, clerigodefeituoso",
+        "Himmel, himmel@immel.com, heaven",
         "Eisen, eisen@immel.com, anao6000",
         "Flamme, flamme@immel.com, maga7000",
         "Serie, serie@immel.com, elfa8000",
-        "Sein, sein@immel.com, sacerdote9000",
-        "Übel, ubel@immel.com, magia1000",
+        "Sein, sein@immel.com, outroclerigodefeituoso",
         "Land, land@immel.com, clone2000",
         "Wirbel, wirbel@immel.com, capitao3000",
         "Denken, denken@immel.com, mago4000",
@@ -36,7 +38,7 @@ public class UserServiceTest {
         "Lügner, lugner@immel.com, ilusao7000",
         "Kanne, kanne@immel.com, maga8000",
         "Lawine, lawine@immel.com, gelo9000",
-        "Method, method@immel.com, maga10000",
+        "Method, method@immel.com, paquitadeserie",
         "Genau, genau@immel.com, mestre11000",
         "Sense, sense@immel.com, maga12000",
         "Aura, aura@immel.com, demonio13000",
@@ -49,8 +51,16 @@ public class UserServiceTest {
         "Falsch, falsch@immel.com, clone20000",
         "Fressen, fressen@immel.com, demonio21000"
     })
-    public void shouldReturnTrue (String name, String email, String password) throws AuthException{
+    public void shouldReturnTrue (String name, String email, String password) {
         UserRegisterDTO user = new UserRegisterDTO(name, email, password);
         us.signup(user);
     }
+
+    @Test
+    public void passwordTooShort () {
+        UserRegisterDTO user = new UserRegisterDTO("Übel", "ubel@immel.com", "lebu");
+        assertThrows(AuthException.class,
+            () -> us.signup(user));
+    }
+
 }
