@@ -12,6 +12,8 @@ public class NameChain implements UserChain{
 
     @Override
     public void doFilter(UserRegisterDTO usr) {
+        if (usr.name() == null)
+            throw new AuthException(AuthExceptionEnum.NULL_FIELD);
 
         if (usr.name().length() < 4)
             throw new AuthException(AuthExceptionEnum.FIELD_TOO_SHORT);

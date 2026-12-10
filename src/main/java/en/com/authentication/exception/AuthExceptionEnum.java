@@ -9,6 +9,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public enum AuthExceptionEnum {
 
+    NULL_FIELD(
+        HttpStatus.BAD_REQUEST,
+        "Some field is null"
+    ),
+
     FIELD_TOO_SHORT(
         HttpStatus.BAD_REQUEST,
         "Some field has few letters"

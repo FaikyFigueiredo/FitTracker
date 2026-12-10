@@ -12,6 +12,8 @@ public class EmailChain implements UserChain{
 
     @Override
     public void doFilter(UserRegisterDTO usr) {
+        if (usr.email() == null)
+            throw new AuthException(AuthExceptionEnum.NULL_FIELD);
 
         if (usr.email().length() > 50)
             throw new AuthException(AuthExceptionEnum.FIELD_TOO_LONG);
