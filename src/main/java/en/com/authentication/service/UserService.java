@@ -48,7 +48,7 @@ public class UserService implements UserDetailsService{
         
         chain.doFilter(newUsr);
 
-        if (repo.existsByEmail(newUsr.email()))
+        if (repo.isUsedByAnother(usr.getId(), newUsr.email()))
             throw new AuthException(AuthExceptionEnum.EMAIL_ALREADY_EXISTS);
 
         repo.update(
