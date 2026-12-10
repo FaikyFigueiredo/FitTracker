@@ -51,11 +51,13 @@ public class UserService implements UserDetailsService{
         if (repo.isUsedByAnother(usr.getId(), newUsr.email()))
             throw new AuthException(AuthExceptionEnum.EMAIL_ALREADY_EXISTS);
 
+        User toUpdate = UserBuilder.build(newUsr);
+
         repo.update(
             usr.getId(),
-            newUsr.name(),
-            newUsr.email(),
-            newUsr.password()
+            toUpdate.getName(),
+            toUpdate.getEmail(),
+            toUpdate.getPassword()
         );
     }
 }
