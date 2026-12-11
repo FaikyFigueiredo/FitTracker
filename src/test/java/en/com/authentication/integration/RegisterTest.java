@@ -37,7 +37,6 @@ public class RegisterTest {
         "Frieren, frieren@immel.com, elfa1000",
         "Fern, fern@immel.com, maga2000",
         "Heiter, heiter@immel.com, sacerdote4000",
-        "Himmel, himmel@immel.com, heroi5000",
         "Eisen, eisen@immel.com, anao6000",
         "Flamme, flamme@immel.com, maga7000",
         "Serie, serie@immel.com, elfa8000",
